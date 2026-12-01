@@ -45,6 +45,28 @@
 @media (max-width: 600px) {
   .hero-banner { aspect-ratio: 16 / 9; }  /* keep more vertical room on phones */
 }
+
+/* Research areas: two areas, each with its sub-topics */
+.research-sublist { list-style: none; margin-top: 0.4rem; }
+.research-sublist li { margin-bottom: 0.3rem; font-size: 0.95rem; color: #555; }
+
+/* Research highlight: vertical (9:16) YouTube Short */
+.short-embed { margin: 0 0 2rem; max-width: 280px; }
+.short-frame {
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d1015;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.short-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.short-embed figcaption { margin-top: 0.75rem; font-size: 0.95rem; color: #555; }
+.short-embed figcaption a { color: #8C1515; }
+
+/* Phones and small tablets: stack Research and News instead of two narrow columns */
+@media (max-width: 800px) {
+  .split-section { grid-template-columns: 1fr; }
+}
  </style>
 </head>
 <body>
@@ -54,6 +76,7 @@
         <div class="logo"><a href="./"><img src="LDS.jpg" alt="YourLabName logo"></a></div>
         <ul class="nav-links">
           <li><a href="./">Home</a></li>
+          <li><a href="./research/">Research</a></li>
        <li> <a href="./People/">People</a></li>
           <li><a href="./publications/">Publications</a></li>
           <li><a href="./Software/">Software</a></li>
@@ -87,11 +110,42 @@
         <p>We pursue theoretical and algorithmic advances in learning and decision-making under uncertainty by exploring the interplay between machine learning, optimization, and control theory. Our vision is to unlock the full societal value of AI-driven autonomy.</p>
         <h2>Research Areas</h2>
         <ul class="research-list">
-          <li>(Physical) AI for Decision and Control</li>
-          <li>Reinforcement Learning and Stochastic Control</li>
-          <li>Optimization for Machine Learning</li>
+          <li><a href="./research/#physical-ai">Physical AI</a>
+            <ul class="research-sublist">
+              <li><a href="./research/#causal-reasoning">Physics-informed causal reasoning</a></li>
+              <li><a href="./research/#safe-robot-learning">Risk-aware and safe robot learning and control</a></li>
+            </ul>
+          </li>
+          <li><a href="./research/#decision-making">Learning and Decision-Making under Uncertainty</a>
+            <ul class="research-sublist">
+              <li><a href="./research/#dr-control">Distributionally robust control and optimization</a></li>
+              <li><a href="./research/#reinforcement-learning">Reinforcement learning</a></li>
+              <li><a href="./research/#optimization-ml">Optimization for machine learning</a></li>
+            </ul>
+          </li>
         </ul>
         <div style="height: 15px;"></div>
+        <!-- Research highlight (vertical YouTube Short). To feature another video,
+             change the video ID after /embed/ and update the caption links below.
+             To remove it from the home page, delete from this comment through </figure>. -->
+        <h2>Research Highlight</h2>
+        <figure class="short-embed">
+          <div class="short-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/yasv8R7T3u4?rel=0"
+              title="Nobody tells this robot how heavy its payload is | PICR (Physics-Informed Causal Reasoning)"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+          <figcaption>
+            <a href="https://arxiv.org/abs/2611.19251" target="_blank">Physics-informed causal reasoning for nonstationary robot dynamics (PICR)</a><br>
+            <a href="https://jungbbal.github.io/PICR/" target="_blank">Project page</a> &middot;
+            <a href="https://github.com/jungbbal/PICR" target="_blank">Code</a> &middot;
+            <a href="https://www.youtube.com/@learningndecision" target="_blank">YouTube channel</a>
+          </figcaption>
+        </figure>
         <h2>Affiliations</h2>
         <ul class="research-list">
           <li><a href="https://ece.snu.ac.kr/en" target="_blank">Department of Electrical and Computer Engineering</a></li>
