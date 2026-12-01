@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | LDS Lab</title>
+   <link rel="stylesheet" href="../css/major.css">
+ <style>
+:root {
+  --header-pad: 2rem;
+  --logo-w: 295px;
+  --content-offset: calc(var(--header-pad) + var(--logo-w));
+}
+
+/* same content width as Publications / Software */
+#research-content {
+  max-width: calc(1200px - var(--content-offset));
+}
+
+/* One section per research area; the title matches the section titles on Publications / Software */
+.research-area {
+  margin-bottom: 3rem;
+  scroll-margin-top: 130px;        /* keeps the title clear of the sticky header on #anchor jumps */
+}
+.research-area > h2 {
+  font-weight: normal;
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid #ddd;
+}
+.area-desc { margin-bottom: 1.75rem; }
+
+/* Sub-topic inside an area: name, one sentence, selected papers */
+.subtopic {
+  margin-bottom: 2rem;
+  scroll-margin-top: 130px;
+}
+.subtopic h3 {
+  font-size: 1.2rem;
+  font-weight: normal;
+  margin-bottom: 0.35rem;
+}
+.subtopic-desc { margin-bottom: 0.9rem; }
+.area-papers { list-style: none; padding-left: 0; }
+.area-papers li {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: #555;
+}
+.area-papers li a { color: #8C1515; }
+.area-papers li .paper-title { font-size: 1rem; }
+.area-papers li span.paper-title { color: #333; }   /* title without a link yet */
+.area-more { text-align: center; font-size: 0.95rem; color: #555; }
+.area-more a { color: #8C1515; }
+
+/* Area with a vertical video: sub-topics on the left, video on the right */
+.area-body.has-video {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  grid-template-rows: auto 1fr;
+  column-gap: 2.5rem;
+  align-items: start;
+}
+.area-body.has-video .subtopic   { grid-column: 1; }
+.area-body.has-video .short-embed { grid-column: 2; grid-row: 1 / span 2; }
+
+/* Vertical (9:16) YouTube Short */
+.short-embed { margin: 0 0 2rem; max-width: 280px; }
+.short-frame {
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d1015;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.short-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.short-embed figcaption { margin-top: 0.75rem; font-size: 0.95rem; color: #555; }
+.short-embed figcaption a { color: #8C1515; }
+
+/* Narrow screens: side margins, and the video drops in right after its sub-topic */
+@media (max-width: 960px) {
+  #research-content { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (max-width: 700px) {
+  .area-body.has-video { display: block; }
+}
+ @media (max-width: 600px) {
+      .nav-links { flex-direction: column; gap: 0.5rem; }
+      .research-area, .subtopic { scroll-margin-top: 20px; }
+    }</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="../"><img src="../LDS.jpg" alt="LDS Lab logo"></a>
+        </div>
+        <ul class="nav-links">
+          <li><a href="../">Home</a></li>
+          <li><a href="../research/">Research</a></li>
+          <li><a href="../People/">People</a></li>
+          <li><a href="../publications/">Publications</a></li>
+          <li><a href="../Software/">Software</a></li>
+          <li><a href="../teaching/">Teaching</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main id="research-content" class="container">
+
+  <!-- ===== Physical AI ===== -->
+  <section class="research-area" id="physical-ai">
+    <h2>Physical AI</h2>
+    <p class="area-desc">We build models and controllers that let robots and autonomous systems act safely when their environment, or their own dynamics, changes.</p>
+    <div class="area-body has-video">
+
+      <!-- Physics-informed causal reasoning -->
+      <div class="subtopic" id="causal-reasoning">
+        <h3>Physics-informed causal reasoning</h3>
+        <p class="subtopic-desc">Dynamics models that combine physical structure with causal reasoning, so that a robot can infer what has changed, such as an unseen payload, from its own motion and adapt without retraining.</p>
+        <ul class="area-papers">
+          <li><a class="paper-title" href="https://link.springer.com/article/10.1007/s12555-026-00082-x" target="_blank">Physics-informed causal reasoning in physical AI: A review on modeling non-stationary environments for safety&ndash;critical control</a><br><em>International Journal of Control, Automation, and Systems (IJCAS)</em>, 2026.</li>
+        </ul>
+      </div>
+
+      <!-- Vertical YouTube Short. To add or swap a video, change the ID after /embed/ and the caption links. -->
+      <figure class="short-embed">
+        <div class="short-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/yasv8R7T3u4?rel=0"
+            title="Nobody tells this robot how heavy its payload is | PICR (Physics-Informed Causal Reasoning)"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <figcaption>
+          <a href="https://arxiv.org/abs/2611.19251" target="_blank">Physics-informed causal reasoning for nonstationary robot dynamics (PICR)</a><br>
+          <a href="https://jungbbal.github.io/PICR/" target="_blank">Project page</a> &middot;
+          <a href="https://github.com/jungbbal/PICR" target="_blank">Code</a> &middot;
+          <a href="https://www.youtube.com/@learningndecision" target="_blank">YouTube channel</a>
+        </figcaption>
+      </figure>
+
+      <!-- Risk-aware and safe robot learning and control -->
+      <div class="subtopic" id="safe-robot-learning">
+        <h3>Risk-aware and safe robot learning and control</h3>
+        <p class="subtopic-desc">Prediction, planning, and control methods that account for risk explicitly, from trajectory forecasting and conformal prediction to distributionally robust motion planning.</p>
+        <ul class="area-papers">
+          <li><a class="paper-title" href="https://arxiv.org/pdf/2509.15513" target="_blank">KoopCast: Trajectory forecasting via Koopman operators</a><br><em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2026.</li>
+          <li><a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/11601080" target="_blank">CANVAS: Competency-aware navigation assessment suite for pedestrian trajectory forecasting</a><br><em>IEEE Open Journal of Control Systems</em>, 2026.</li>
+          <li><a class="paper-title" href="https://arxiv.org/abs/2504.00447" target="_blank">Egocentric conformal prediction for safe and efficient navigation in dynamic cluttered environments</a><br><em>IEEE Conference on Decision and Control (CDC)</em>, 2025.</li>
+          <li><a class="paper-title" href="https://ieeexplore.ieee.org/document/9888786" target="_blank">Distributionally robust risk map for learning-based motion planning and control: A semidefinite programming approach</a><br><em>IEEE Transactions on Robotics</em>, 2023. [<a href="https://github.com/CORE-SNU/DR-Risk-Map" target="_blank">Code</a>]</li>
+          <li><a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/9547384/" target="_blank">Wasserstein distributionally robust motion control for collision avoidance using conditional value-at-risk</a><br><em>IEEE Transactions on Robotics</em>, 2022.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Learning and Decision-Making under Uncertainty ===== -->
+  <section class="research-area" id="decision-making">
+    <h2>Learning and Decision-Making under Uncertainty</h2>
+    <p class="area-desc">We develop the theory and algorithms underneath: how to make decisions with guarantees when models, data, and objectives are uncertain.</p>
+    <div class="area-body">
+
+      <!-- Distributionally robust control and optimization -->
+      <div class="subtopic" id="dr-control">
+        <h3>Distributionally robust control and optimization</h3>
+        <p class="subtopic-desc">Control, estimation, and optimization methods that remain reliable when the true distribution differs from the one learned from data, built on Wasserstein ambiguity sets and risk measures.</p>
+        <ul class="area-papers">
+          <li><span class="paper-title">Distributionally robust domain randomization with learned risk-sensitive dynamics samplers</span><br><em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 2026. <b>(Spotlight)</b></li>
+          <li><a class="paper-title" href="https://arxiv.org/pdf/2604.02749" target="_blank">Residual-aware distributionally robust EKF: Absorbing linearization mismatch via Wasserstein ambiguity</a><br><em>IEEE Conference on Decision and Control (CDC)</em>, 2026.</li>
+          <li><a class="paper-title" href="https://ieeexplore.ieee.org/abstract/document/10509008" target="_blank">Wasserstein distributionally robust control of partially observable linear stochastic systems</a><br><em>IEEE Transactions on Automatic Control</em>, 2024. [<a href="https://github.com/CORE-SNU/PO-WDRC" target="_blank">Code</a>]</li>
+          <li><a class="paper-title" href="https://epubs.siam.org/doi/10.1137/22M1494105" target="_blank">Distributional robustness in minimax linear quadratic control with Wasserstein distance</a><br><em>SIAM Journal on Control and Optimization</em>, 2023.</li>
+          <li><a class="paper-title" href="https://ieeexplore.ieee.org/document/10153787" target="_blank">Distributionally robust differential dynamic programming with Wasserstein distance</a><br><em>IEEE Control Systems Letters</em>, 2023. [<a href="https://github.com/CORE-SNU/DR-DDP" target="_blank">Code</a>]</li>
+        </ul>
+      </div>
+
+      <!-- Reinforcement learning -->
+      <div class="subtopic" id="reinforcement-learning">
+        <h3>Reinforcement learning</h3>
+        <p class="subtopic-desc">Reinforcement learning algorithms with performance guarantees, including regret-bounded learning of linear-quadratic regulators and meta-, offline, and zero-shot reinforcement learning.</p>
+        <ul class="area-papers">
+          <li><span class="paper-title">AdaptFlow: State-anchored modulation with flow matching for offline goal-conditioned RL</span><br><em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 2026.</li>
+          <li><span class="paper-title">Zero-shot generalization in LQR via D-optimal successor-feature coverage</span><br><em>IEEE Conference on Decision and Control (CDC)</em>, 2026.</li>
+          <li><a class="paper-title" href="https://proceedings.mlr.press/v283/kim25b.html" target="_blank">Approximate Thompson sampling for learning linear quadratic regulators with O(&radic;T) regret</a><br><em>Learning for Dynamics and Control (L4DC)</em>, 2025. <b>(Oral)</b> [<a href="https://github.com/Jiwhan-Park/tsld" target="_blank">Code</a>]</li>
+          <li><a class="paper-title" href="https://proceedings.mlr.press/v242/shin24a.html" target="_blank">On task-relevant loss functions in meta-reinforcement learning</a><br><em>Learning for Dynamics and Control (L4DC)</em>, 2024. [<a href="https://github.com/CORE-SNU/TRMRL" target="_blank">Code</a>]</li>
+          <li><a class="paper-title" href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/078fa8f77ce55ef6e9cf79275b88acb0-Abstract-Conference.html" target="_blank">Improved regret analysis for variance-adaptive linear bandits and horizon-free linear mixture MDPs</a><br><em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 2022.</li>
+        </ul>
+      </div>
+
+      <!-- Optimization for machine learning -->
+      <div class="subtopic" id="optimization-ml">
+        <h3>Optimization for machine learning</h3>
+        <p class="subtopic-desc">Design and analysis of optimization algorithms for machine learning, including accelerated first-order methods, their continuous-time models, and sharpness-aware minimization.</p>
+        <ul class="area-papers">
+          <li><a class="paper-title" href="https://arxiv.org/pdf/2509.21818" target="_blank">Sharpness-aware minimization can hallucinate minimizers</a><br><em>International Conference on Machine Learning (ICML)</em>, 2026.</li>
+          <li><a class="paper-title" href="https://proceedings.mlr.press/v202/kim23y.html" target="_blank">Unifying Nesterov&rsquo;s accelerated gradient methods for convex and strongly convex objective functions</a><br><em>International Conference on Machine Learning (ICML)</em>, 2023. <b>(Oral, top 2%)</b> [<a href="https://github.com/jungbinkim1/Unified-NAG" target="_blank">Code</a>]</li>
+          <li><a class="paper-title" href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/c70741145c2c4f1d0c2e91b98729a49a-Abstract-Conference.html" target="_blank">Convergence analysis of ODE models for accelerated first-order methods via positive semidefinite kernels</a><br><em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 2023.</li>
+          <li><a class="paper-title" href="https://proceedings.mlr.press/v162/kim22k.html" target="_blank">Accelerated gradient methods for geodesically convex optimization: Tractable algorithms and convergence analysis</a><br><em>International Conference on Machine Learning (ICML)</em>, 2022. [<a href="https://github.com/jungbinkim1/RNAG" target="_blank">Code</a>]</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="area-more">Full list on the <a href="../publications/">Publications</a> page &middot; code on the <a href="../Software/">Software</a> page.</p>
+</main>
+  <footer>
+    <div class="container">
+      &copy; 2025 LDS Lab. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
