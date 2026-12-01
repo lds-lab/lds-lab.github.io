@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lds-lab.github.io/sitemap.xml
