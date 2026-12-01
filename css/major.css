@@ -397,3 +397,17 @@ main {
 .publication-list li p em {
   font-style: italic;
 }
+
+
+/* ---- Added with the Research tab (seven menu items) ---- */
+
+/* 601-700px wide: tighten the menu so seven items still fit on one row (no sideways scroll) */
+@media (min-width: 601px) and (max-width: 700px) {
+  nav { padding-left: 0; padding-right: 0; }
+  .nav-links { gap: 0.5rem; }
+}
+
+/* Phones: the stacked menu is tall, so the header scrolls with the page instead of staying fixed */
+@media (max-width: 600px) {
+  header { position: static; }
+}
