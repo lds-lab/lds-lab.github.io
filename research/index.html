@@ -79,9 +79,33 @@
 .short-embed figcaption { margin-top: 0.75rem; font-size: 0.95rem; color: #555; }
 .short-embed figcaption a { color: #8C1515; }
 
+/* Featured paper with a 16:9 explainer video: text on the left, video on the right */
+.with-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  column-gap: 2.5rem;
+  align-items: start;
+}
+.with-video + .area-papers { margin-top: 1.25rem; }   /* the sub-topic's other papers */
+.video-embed { margin: 0.35rem 0 0; }
+.video-frame {
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d1015;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-embed figcaption { margin-top: 0.75rem; font-size: 0.95rem; color: #555; }
+.video-embed figcaption a { color: #8C1515; }
+
 /* Narrow screens: side margins, and the video drops in right after its sub-topic */
 @media (max-width: 960px) {
   #research-content { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (max-width: 860px) {
+  .with-video { display: block; }
+  .video-embed { margin-top: 1rem; max-width: 560px; }
 }
 @media (max-width: 700px) {
   .area-body.has-video { display: block; }
@@ -117,35 +141,38 @@
   <section class="research-area" id="physical-ai">
     <h2>Physical AI</h2>
     <p class="area-desc">We build models and decision systems that let robots act safely when their environment, or their own dynamics, changes.</p>
-    <div class="area-body has-video">
+    <div class="area-body">
 
       <!-- Physics-informed causal reasoning -->
       <div class="subtopic" id="causal-reasoning">
-        <h3>Physics-informed causal reasoning</h3>
-        <p class="subtopic-desc">Dynamics models that combine physical structure with causal reasoning, so that a robot can infer what has changed, such as an unseen payload, from its own motion and adapt without retraining.</p>
-        <ul class="area-papers">
-          <li><a class="paper-title" href="https://arxiv.org/abs/2611.19251" target="_blank">Physics-informed causal reasoning for nonstationary robot dynamics</a></li>
-        </ul>
-      </div>
+        <div class="with-video">
+          <div class="subtopic-text">
+            <h3>Physics-informed causal reasoning</h3>
+            <p class="subtopic-desc">Dynamics models that combine physical structure with causal reasoning, so that a robot can infer what has changed, such as an unseen payload, from its own motion and adapt without retraining.</p>
+            <ul class="area-papers">
+              <li><a class="paper-title" href="https://arxiv.org/abs/2611.19251" target="_blank">Physics-informed causal reasoning for nonstationary robot dynamics</a><br>[<a href="https://jungbbal.github.io/PICR/" target="_blank">Project page</a>] [<a href="https://github.com/jungbbal/PICR" target="_blank">Code</a>]</li>
+            </ul>
+          </div>
 
-      <!-- Vertical YouTube Short. To add or swap a video, change the ID after /embed/ and the caption links. -->
-      <figure class="short-embed">
-        <div class="short-frame">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/yasv8R7T3u4?rel=0"
-            title="Nobody tells this robot how heavy its payload is | PICR (Physics-Informed Causal Reasoning)"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen></iframe>
+          <!-- Explainer video (16:9). To swap the video, change the ID after /embed/ and the caption. -->
+          <figure class="video-embed">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/LeHSppWtOWE?rel=0"
+                title="Nobody tells this robot how heavy its payload is | PICR Explained"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+            </div>
+            <figcaption>
+              Explainer video (16 min) &middot;
+              <a href="https://www.youtube.com/shorts/yasv8R7T3u4" target="_blank">1-min version</a> &middot;
+              <a href="https://www.youtube.com/@learningndecision" target="_blank">YouTube channel</a>
+            </figcaption>
+          </figure>
         </div>
-        <figcaption>
-          <a href="https://arxiv.org/abs/2611.19251" target="_blank">Physics-informed causal reasoning for nonstationary robot dynamics (PICR)</a><br>
-          <a href="https://jungbbal.github.io/PICR/" target="_blank">Project page</a> &middot;
-          <a href="https://github.com/jungbbal/PICR" target="_blank">Code</a> &middot;
-          <a href="https://www.youtube.com/@learningndecision" target="_blank">YouTube channel</a>
-        </figcaption>
-      </figure>
+      </div>
 
       <!-- Risk-aware and safe robot learning and control -->
       <div class="subtopic" id="safe-robot-learning">
@@ -197,10 +224,33 @@
 
       <!-- Optimization for machine learning -->
       <div class="subtopic" id="optimization-ml">
-        <h3>Optimization for machine learning</h3>
-        <p class="subtopic-desc">Design and analysis of optimization algorithms for machine learning, including accelerated first-order methods, their continuous-time models, and sharpness-aware minimization.</p>
+        <div class="with-video">
+          <div class="subtopic-text">
+            <h3>Optimization for machine learning</h3>
+            <p class="subtopic-desc">Design and analysis of optimization algorithms for machine learning, including accelerated first-order methods, their continuous-time models, and sharpness-aware minimization.</p>
+            <ul class="area-papers">
+              <li><a class="paper-title" href="https://arxiv.org/pdf/2509.21818" target="_blank">Sharpness-aware minimization can hallucinate minimizers</a><br><em>International Conference on Machine Learning (ICML)</em>, 2026.</li>
+            </ul>
+          </div>
+
+          <!-- Explainer video (16:9). To swap the video, change the ID after /embed/ and the caption. -->
+          <figure class="video-embed">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/PooKKzACE54?rel=0"
+                title="Can an Optimizer Hallucinate a Minimum? | SAM (ICML 2026)"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+            </div>
+            <figcaption>
+              Explainer video &middot;
+              <a href="https://www.youtube.com/@learningndecision" target="_blank">YouTube channel</a>
+            </figcaption>
+          </figure>
+        </div>
         <ul class="area-papers">
-          <li><a class="paper-title" href="https://arxiv.org/pdf/2509.21818" target="_blank">Sharpness-aware minimization can hallucinate minimizers</a><br><em>International Conference on Machine Learning (ICML)</em>, 2026.</li>
           <li><a class="paper-title" href="https://proceedings.mlr.press/v202/kim23y.html" target="_blank">Unifying Nesterov&rsquo;s accelerated gradient methods for convex and strongly convex objective functions</a><br><em>International Conference on Machine Learning (ICML)</em>, 2023. <b>(Oral)</b> [<a href="https://github.com/jungbinkim1/Unified-NAG" target="_blank">Code</a>]</li>
           <li><a class="paper-title" href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/c70741145c2c4f1d0c2e91b98729a49a-Abstract-Conference.html" target="_blank">Convergence analysis of ODE models for accelerated first-order methods via positive semidefinite kernels</a><br><em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 2023.</li>
           <li><a class="paper-title" href="https://proceedings.mlr.press/v162/kim22k.html" target="_blank">Accelerated gradient methods for geodesically convex optimization: Tractable algorithms and convergence analysis</a><br><em>International Conference on Machine Learning (ICML)</em>, 2022. [<a href="https://github.com/jungbinkim1/RNAG" target="_blank">Code</a>]</li>
