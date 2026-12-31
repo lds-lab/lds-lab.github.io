@@ -44,6 +44,8 @@
       margin-bottom: 0.25rem;
     }
     .publication-list li p em { font-style: italic; }
+    /* links after the venue, such as [Video] */
+    .publication-list li p a { color: #8C1515; }
 :root {
   --header-pad: 2rem;
   --logo-w: 295px;
@@ -60,6 +62,10 @@
     /* Responsive */
     @media (max-width: 600px) {
       .nav-links { flex-direction: column; gap: 0.5rem; }
+    }
+    /* Narrow screens: side margins, as on the Research page */
+    @media (max-width: 960px) {
+      #publications-content { padding-left: 1.5rem; padding-right: 1.5rem; }
     }
   </style>
 </head>
@@ -100,7 +106,7 @@
             </a>
           </h4>
           <p>Giho Kim, and Insoon Yang</p>
-          <p><em>International Conference on Learning Representations (ICLR)</em>, 2027.</p>
+          <p><em>International Conference on Learning Representations (ICLR)</em>, 2027. [<a href="https://www.youtube.com/watch?v=HCwLeUGA92s" target="_blank">Video</a>]</p>
         </li>
         <li>
           <h4>
@@ -143,7 +149,7 @@
             </a>
           </h4>
           <p>Chanwoong Park, Uijeong Jang, Ernest K. Ryu, and Insoon Yang</p>
-          <p><em>International Conference on Machine Learning (ICML)</em>, 2026.</p>
+          <p><em>International Conference on Machine Learning (ICML)</em>, 2026. [<a href="https://www.youtube.com/watch?v=PooKKzACE54" target="_blank">Video</a>]</p>
         </li>
         <li>
           <h4>
